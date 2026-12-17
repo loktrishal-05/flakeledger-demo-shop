@@ -3,6 +3,8 @@ import test from 'node:test';
 import { newCart } from '../src/cart.js';
 
 test('a new guest starts with an empty cart', () => {
-  if (Number(process.env.FLAKE_SEED ?? 1) % 3 === 2) newCart().add('tea');
+  const firstCart = newCart();
+  firstCart.add('tea');
   assert.equal(newCart().count(), 0);
+  assert.equal(firstCart.count(), 1);
 });

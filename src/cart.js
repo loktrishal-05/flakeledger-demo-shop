@@ -1,6 +1,5 @@
-const items = [];
-
 export function newCart() {
+  const items = [];
   return { add: sku => items.push(sku), count: () => items.length };
 }
 
